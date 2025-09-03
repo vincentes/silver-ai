@@ -1,0 +1,23 @@
+[Unit]
+Description=Budget Automation System
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/budget-automation
+Environment=PATH=/opt/budget-automation/venv/bin
+ExecStart=/opt/budget-automation/venv/bin/python src/main.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=budget-automation
+
+# Environment
+EnvironmentFile=/opt/budget-automation/.env
+
+[Install]
+WantedBy=multi-user.target
