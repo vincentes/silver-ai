@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  budget-automation:
+    build: .
+    container_name: budget-automation
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+      - ./temp:/app/temp
+      - ./uploads:/app/uploads
+      - ./.env:/app/.env
+    environment:
+      - PYTHONPATH=/app
+      - ENVIRONMENT=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add a database service if not using SQLite
+  # postgres:
+  #   image: postgres:15
+  #   container_name: budget-automation-db
+  #   environment:
+  #     - POSTGRES_DB=budget_automation
+  #     - POSTGRES_USER=budget_user
+  #     - POSTGRES_PASSWORD=secure_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:

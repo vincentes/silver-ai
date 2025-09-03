@@ -1,0 +1,66 @@
+# Cost calculation rules for budget automation
+# Based on the proposal example and typical construction costs
+
+materials:
+  "Serie Gala 66":
+    price_per_m2: 50.0
+    type: aluminum
+    description: "Aluminium profile Serie Gala 66"
+    
+  "MDF 18mm":
+    price_per_m2: 25.0
+    type: wood
+    description: "MDF board 18mm thickness"
+    
+  "Aluminio Blanco":
+    price_per_m2: 45.0
+    type: aluminum
+    description: "White aluminum profile"
+    
+  "Vidrio Flotado":
+    price_per_m2: 30.0
+    type: glass
+    description: "Float glass transparent"
+    
+  "Melamínico Blanco":
+    price_per_m2: 28.0
+    type: wood
+    description: "White melamine finish"
+
+hardware:
+  brazo_hidraulico: 80.0
+  barra_antipanico: 150.0
+  bisagras: 15.0  # per hinge
+  cierre_interior: 40.0
+  pasador_metalico: 25.0
+  bisagras_acero_inoxidable: 20.0
+
+# Labor factors by opening type
+labor_factors:
+  puerta: 1.5
+  puerta_batiente: 1.5
+  puerta_antipanico: 1.8  # More complex installation
+  ventana: 1.2
+  cerramiento: 1.3
+  door: 1.5  # fallback
+  window: 1.2
+  closure: 1.3
+
+# Additional costs and factors
+additional_costs:
+  profit_margin: 0.20  # 20%
+  tax_rate: 0.22       # 22% IVA in Uruguay
+  installation_base: 50.0  # Base installation cost
+  
+# Size-based multipliers
+size_multipliers:
+  small: 1.0   # < 2 m²
+  medium: 1.1  # 2-5 m²
+  large: 1.2   # > 5 m²
+
+# Complexity factors
+complexity_factors:
+  standard: 1.0
+  antipanico: 1.3    # Panic hardware adds complexity
+  custom: 1.4        # Custom specifications
+  structural: 1.5    # Structural modifications needed
